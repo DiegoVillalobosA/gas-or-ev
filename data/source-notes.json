@@ -1,0 +1,248 @@
+{
+  "title": "State energy prices for gasoline and residential EV charging",
+  "retrieved_date": "2026-11-01",
+  "retrieval_timezone": "America/Los_Angeles",
+  "year": 2024,
+  "year_selection": "2024 is the latest common complete year in the inspected sources. SEDS ends in 2024. Electric Power Annual Table 2.10 contains 2025 and 2024. The script checks complete coverage before selecting the latest common year.",
+  "coverage": {
+    "rows": 51,
+    "geography": "50 states and the District of Columbia",
+    "missing": [],
+    "excluded": [
+      "U.S. total",
+      "Census divisions",
+      "U.S. territories"
+    ],
+    "national_price_substitution": false
+  },
+  "schema": {
+    "state_fips": "Two-character Census FIPS state code. Preserve leading zeros when loading the CSV.",
+    "state_abbr": "USPS state abbreviation",
+    "state_name": "Census state name",
+    "year": "Calendar year",
+    "electricity_cents_per_kwh": "Annual average residential retail electricity price, cents per kWh",
+    "gasoline_dollars_per_gallon": "Estimated annual all-grade gasoline price, current dollars per U.S. gallon"
+  },
+  "sources": [
+    {
+      "id": "eia-seds-release",
+      "url": "https://www.eia.gov/state/seds/seds-data-complete.php?sid=US",
+      "release_date": "2026-06-26",
+      "observed_year_range": "1960-2024 complete",
+      "research_source_id": "RJ0o-dQ-sfsDoScEAPoOC",
+      "local_file": "data/raw/seds-complete.html",
+      "sha256": "bb4eb16b06b9f1bf7d42a901090c509a75e5641cc451065b07af99a1b53d1c2b",
+      "bytes": 149177,
+      "retrieved_date": "2026-11-01"
+    },
+    {
+      "id": "eia-seds-prices",
+      "url": "https://www.eia.gov/state/seds/sep_prices/total/csv/pr_all.csv",
+      "release_date": "2026-06-26",
+      "data_status": "2024F",
+      "series": "MGACD",
+      "original_units": "Current dollars per million Btu",
+      "definition": "Motor gasoline price in the transportation sector. Finished gasoline, all grades and formulations, including gasoline blended with ethanol. Excludes aviation gasoline.",
+      "local_file": "data/raw/pr_all.csv",
+      "sha256": "c80d9bca62b347514f43ca577f722d38988874e3db34bfce178bb45aef23ab78",
+      "bytes": 2060495,
+      "retrieved_date": "2026-11-01"
+    },
+    {
+      "id": "eia-seds-heat-content",
+      "url": "https://www.eia.gov/state/seds/sep_use/total/csv/use_convfac.csv",
+      "release_date": "2026-06-26",
+      "data_status": "2024F",
+      "series": "US / MGTCK",
+      "original_units": "Million Btu per barrel",
+      "selected_year_value": 5.05,
+      "local_file": "data/raw/use_convfac.csv",
+      "sha256": "c1db7bfde18fd3df16b3d0d210eec08d397202ea0d0d68e215c0b42ca8497615",
+      "bytes": 222728,
+      "retrieved_date": "2026-11-01"
+    },
+    {
+      "id": "eia-seds-price-method",
+      "url": "https://www.eia.gov/state/seds/sep_prices/notes/pr_technotes.pdf",
+      "title": "State Energy Data System 2024 Price and Expenditure Technical Notes",
+      "printed_pages": [
+        1,
+        76,
+        83
+      ],
+      "pdf_pages": [
+        5,
+        80,
+        87
+      ],
+      "research_source_id": "yBGozqENx95JgZs17Tu1i",
+      "local_file": "data/raw/pr_technotes.pdf",
+      "sha256": "43ceb8abe5f6b961ff83e8b6db9b11a52e84d29125324a42fcf016c5f846ffb8",
+      "bytes": 1860716,
+      "retrieved_date": "2026-11-01"
+    },
+    {
+      "id": "eia-seds-heat-table",
+      "url": "https://www.eia.gov/state/seds/sep_use/notes/use_b.pdf",
+      "title": "State Energy Data System 2024 Consumption, Appendix B, Table B1",
+      "printed_page": 229,
+      "pdf_page": 1,
+      "original_units": "Million Btu per barrel",
+      "series": "MGTCKUS",
+      "local_file": "data/raw/use_b.pdf",
+      "sha256": "e041264fd136cd62ce1b91a0dc8d2bc0bed8026bdac6e8c7057d84e2190c73c3",
+      "bytes": 511893,
+      "retrieved_date": "2026-11-01"
+    },
+    {
+      "id": "eia-seds-csv-documentation",
+      "url": "https://www.eia.gov/state/seds/sep_use/notes/use_csv_doc.pdf",
+      "title": "SEDS data file and table variables, Consumption estimates",
+      "relevant_page": 6,
+      "research_source_id": "pTWVIEebPoK40iqp01Zhq",
+      "local_file": "data/raw/use_csv_doc.pdf",
+      "sha256": "c1d957f57913eb678e59f8e431dd43356d8af5c6bb3702c9823946c5c6c8f94c",
+      "bytes": 294925,
+      "retrieved_date": "2026-11-01"
+    },
+    {
+      "id": "eia-gasoline-faq",
+      "url": "https://www.eia.gov/tools/faqs/faq.php?id=26&t=10",
+      "research_source_id": "vnKxAQLlDwlKhzB_PHoE-",
+      "local_file": "data/raw/gasoline-faq.html",
+      "sha256": "638f76d29c5792e3814cc338ece17049e92cf7d464677755c862e5e7b9feb9d1",
+      "bytes": 50588,
+      "retrieved_date": "2026-11-01"
+    },
+    {
+      "id": "eia-electricity-table",
+      "url": "https://www.eia.gov/electricity/annual/table.php?t=epa_02_10.html",
+      "release_date": "2026-10-21",
+      "title": "Electric Power Annual, Table 2.10. Average Price of Electricity to Ultimate Customers by End-Use Sector, by State, 2025 and 2024",
+      "column": "Residential / Year 2024",
+      "original_units": "Cents per kilowatthour",
+      "status": "Final annual data",
+      "research_source_id": "sKEnmirU2dOTUa956bpeZ",
+      "local_file": "data/raw/epa_02_10.html",
+      "sha256": "6c48d5bc3417245fd3eb62bd85400d242223ada9ea11084110190789a69f63c0",
+      "bytes": 114206,
+      "retrieved_date": "2026-11-01"
+    },
+    {
+      "id": "eia-electricity-definition",
+      "url": "https://www.eia.gov/tools/faqs/faq.php?id=507&t=5",
+      "definition": "Utility revenues from retail electricity sales divided by retail electricity sales in kilowatthours. Includes generation, transmission, distribution, taxes, and fees. Average prices are not utility rates.",
+      "research_source_id": "NEPsnusOkw2sHurnxHwP4",
+      "local_file": "data/raw/electricity-faq.html",
+      "sha256": "491a18fd709b659b2c8420807978c4aebcb1f5ea01f427bb1b161a1daf594b76",
+      "bytes": 54868,
+      "retrieved_date": "2026-11-01"
+    },
+    {
+      "id": "census-state-codes",
+      "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+      "documentation_url": "https://www.census.gov/library/reference/code-lists/ansi/ansi-codes-for-states.html",
+      "research_source_id": "gJ_thbfowR22SnnFthDBM",
+      "local_file": "data/raw/state.txt",
+      "sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0",
+      "bytes": 1485,
+      "retrieved_date": "2026-11-01"
+    }
+  ],
+  "extraction": {
+    "electricity": "Read state-name rows from the archived HTML table. Select the 2024 column under Residential, not All Sectors. Copy published values without conversion.",
+    "gasoline": "Read the 2024 column for each state MGACD row in pr_all.csv. Convert with the 2024 US / MGTCK value in use_convfac.csv. Reject missing, nonnumeric, nonpositive, duplicate, or incomplete records.",
+    "state_identifiers": "Join by exact Census state name and USPS abbreviation. Keep numeric FIPS codes through 56, which yields the 50 states plus DC. Preserve FIPS as strings."
+  },
+  "conversion": {
+    "formula": "gasoline_dollars_per_gallon = MGACD_dollars_per_million_Btu * MGTCK_million_Btu_per_barrel / 42",
+    "year": 2024,
+    "MG_series": "MGACD",
+    "heat_series": "US / MGTCK",
+    "heat_content_million_btu_per_barrel": 5.05,
+    "gallons_per_barrel": 42,
+    "million_btu_per_gallon": 0.12023809523809523,
+    "method": "Reverse the EIA physical-price-to-Btu-price conversion documented on printed page 83. Table B1 on printed page 229 gives the 2024 factor of 5.050 million Btu per barrel. This national heat-content factor is EIA's conversion convention, not a national gasoline price substituted for state prices.",
+    "rounding": "Electricity retains two published decimals. Gasoline is stored to six decimal places to limit calculation rounding, not to claim measurement precision. Display gasoline to two decimal places.",
+    "citations": [
+      "eia-seds-price-method",
+      "eia-seds-heat-table",
+      "eia-seds-heat-content"
+    ]
+  },
+  "limitations": [
+    "This dataset compares fuel and home-charging energy inputs, not total vehicle ownership costs. It does not include purchase price, financing, maintenance, insurance, depreciation, or charging equipment.",
+    "The year is 2024, not current pump or electricity pricing. All prices are nominal, with no inflation adjustment.",
+    "SEDS gasoline is an estimate for all grades, not a regular-only pump-price survey. For 2011 onward, EIA updates nine state price estimates with state survey growth rates and the remaining states with PAD district or subdistrict growth rates applied to previous state prices.",
+    "Gasoline includes federal and state motor fuel taxes. The detailed SEDS notes exclude state general sales taxes, local fuel taxes, and local sales taxes. Electricity average retail prices include taxes and fees. This tax-scope difference can affect the comparison.",
+    "Gasoline conversion is approximate because published MGACD prices and heat contents are rounded. The common annual heat-content factor does not describe each local fuel blend.",
+    "Residential electricity prices are revenue divided by sales, including delivery and other charges. They are not marginal charging rates, time-of-use tariffs, public fast-charging prices, or a household quote.",
+    "Vehicle efficiency and charging losses belong in the app assumptions. If the EV efficiency is battery-side, account for charging losses separately. Do not mix battery-side and wall-side energy use.",
+    "EIA may revise historical estimates. The archived downloads and SHA-256 hashes identify the exact inputs used here."
+  ],
+  "validation": {
+    "record_count": 51,
+    "unique_fips": 51,
+    "unique_abbreviations": 51,
+    "all_years_equal": true,
+    "all_prices_positive": true,
+    "gasoline_data_status": "2024F",
+    "electricity_cents_per_kwh": {
+      "min": {
+        "state": "ND",
+        "value": 11.51
+      },
+      "max": {
+        "state": "HI",
+        "value": 42.86
+      }
+    },
+    "gasoline_dollars_per_gallon": {
+      "min": {
+        "state": "TX",
+        "value": 2.882107
+      },
+      "max": {
+        "state": "HI",
+        "value": 4.725357
+      }
+    },
+    "sample_checks": [
+      {
+        "state": "AZ",
+        "original_MGACD_dollars_per_million_btu": 31.6,
+        "heat_content_million_btu_per_barrel": 5.05,
+        "gallons_per_barrel": 42,
+        "calculation": "31.6 * 5.050 / 42",
+        "unrounded_dollars_per_gallon": 3.79952380952381,
+        "output_dollars_per_gallon": 3.799524,
+        "electricity_cents_per_kwh": 14.91
+      },
+      {
+        "state": "CA",
+        "original_MGACD_dollars_per_million_btu": 36.76,
+        "heat_content_million_btu_per_barrel": 5.05,
+        "gallons_per_barrel": 42,
+        "calculation": "36.76 * 5.050 / 42",
+        "unrounded_dollars_per_gallon": 4.41995238095238,
+        "output_dollars_per_gallon": 4.419952,
+        "electricity_cents_per_kwh": 31.97
+      }
+    ]
+  },
+  "reproducibility": {
+    "command": "node scripts/prepare-data.mjs",
+    "dependencies": "Node.js built-in modules only. No network access required.",
+    "inputs": "Archived official files under data/raw/",
+    "outputs": [
+      "data/state-prices.csv",
+      "data/source-notes.json",
+      "data/price-audit.csv"
+    ],
+    "reference_excerpts": [
+      "data/raw/pr_technotes-excerpts.txt",
+      "data/raw/use_b-table-b1.txt"
+    ],
+    "policy": "The script fails if expected source structure, year, coverage, final status, or sample checks change. Review new releases before replacing archived inputs."
+  }
+}
