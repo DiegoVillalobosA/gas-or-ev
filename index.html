@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gas or EV? What's cheaper for me?</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Gas or EV? What's cheaper for me?</h1>
+        <p class="team">Ashur Baroutta, Diego Villalobos, Sai Aishwarya Reddy Devarapalli, Bren Huber, Vansh Jain</p>
+    </header>
+
+    <section id="bar-section" class="chart-section">
+        <h2>What does a new car cost per year?</h2>
+        <p class="subtitle">Average yearly ownership cost at 15,000 miles per year</p>
+
+        <label for="bar-category">Vehicle type:</label>
+        <select id="bar-category"></select>
+
+        <div id="bar-chart"></div>
+        <p id="bar-annotation"></p>
+        <div id="bar-tooltip" class="tooltip"></div>
+
+        <p class="source">
+            Source: <a href="https://newsroom.aaa.com/wp-content/uploads/2025/09/AAA-Brochure-Your-Driving-Cost-9.2025.pdf" target="_blank">AAA, Your Driving Costs 2025</a>.
+            Costs are averages over 5 years and 75,000 miles, using a gas price of $3.151/gallon and an electricity rate of 16.7¢/kWh.
+        </p>
+    </section>
+
+    <script src="js/bar-chart.js"></script>
+</body>
+</html>
