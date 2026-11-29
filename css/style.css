@@ -61,9 +61,6 @@ label {
 
 .chart-slot:empty {
     height: 300px;
-    margin-top: 20px;
-    border: 2px dashed #ccc;
-    border-radius: 6px;
 }
 
 .tooltip {
@@ -78,6 +75,7 @@ label {
 }
 
 .tick text {
+    font-family: Arial, sans-serif;
     font-size: 12px;
 }
 
