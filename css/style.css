@@ -1,0 +1,77 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+    color: #333;
+}
+
+h1 {
+    margin-bottom: 4px;
+}
+
+.team {
+    margin-top: 0;
+    color: #666;
+}
+
+.chart-section {
+    margin-top: 60px;
+}
+
+h2 {
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    margin-top: 0;
+    color: #666;
+}
+
+select {
+    font-size: 14px;
+    padding: 4px;
+    margin-left: 6px;
+}
+
+.tooltip {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 13px;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.tick text {
+    font-size: 12px;
+}
+
+.source {
+    font-size: 12px;
+    color: #888;
+}
+
+.source a {
+    color: #4e79a7;
+}
+
+.bar-total {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.bar-legend-label {
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.bar-legend-box {
+    cursor: pointer;
+}
+
+#bar-annotation {
+    max-width: 560px;
+    font-size: 15px;
+    margin-left: 80px;
+}
