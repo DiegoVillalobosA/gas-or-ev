@@ -8,6 +8,12 @@ Ashur Baroutta, Diego Villalobos, Sai Aishwarya Reddy Devarapalli, Bren Huber, V
 
 Open the folder in VS Code and run index.html with Live Server
 
+## Adding your chart
+
+- Put your js file in the js folder and your csv files in the data folder
+- Put your code inside a function and start your ids with your chart name (like map-chart) so it doesn't clash with the other charts
+- Don't change index.html, Diego adds the charts to the page
+
 ## Data
 
 - AAA Your Driving Costs 2025: https://newsroom.aaa.com/wp-content/uploads/2025/09/AAA-Brochure-Your-Driving-Cost-9.2025.pdf
