@@ -1,0 +1,13 @@
+category,powertrain,fuel,maintenance,depreciation,insurance,registration_taxes,finance
+Medium Sedan,Electric,728.75,1358,7088,2027,1064,1427
+Medium Sedan,Gas,1669,1786,3462,1572,613,854
+Medium Sedan,Hybrid,1100,1551,3535,1571,721,1001
+Compact SUV,Electric,739,1449,4960,2028,895,1121
+Compact SUV,Gas,1714,1746,3554,1726,641,898
+Compact SUV,Hybrid,1348,1491,3865,1771,779,1086
+Medium SUV,Electric,862,1632,5936,1943,1021,1316
+Medium SUV,Gas,2198,1769,4760,1833,835,1190
+Medium SUV,Hybrid,1631,1679,5198,1958,983,1407
+Pickup Truck,Electric,1174,1685,8324,2151,1452,1972
+Pickup Truck,Gas,2676,1703,6041,1699,1098,1565
+Pickup Truck,Hybrid,2392,1545,6118,1735,1174,1672
