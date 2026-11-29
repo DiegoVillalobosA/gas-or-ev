@@ -8,42 +8,78 @@
     <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
-    <header>
-        <h1>Gas or EV? What's cheaper for me?</h1>
-        <p class="team">Ashur Baroutta, Diego Villalobos, Sai Aishwarya Reddy Devarapalli, Bren Huber, Vansh Jain</p>
-    </header>
+    <main class="page">
+        <header class="intro">
+            <h1>Gas or EV? What's cheaper for me?</h1>
+            <p class="team">Ashur Baroutta, Diego Villalobos, Sai Aishwarya Reddy Devarapalli, Bren Huber, Vansh Jain</p>
 
-    <section id="bar-section" class="chart-section">
-        <h2>What does a new car cost per year?</h2>
-        <p class="subtitle">Average yearly ownership cost at 15,000 miles per year</p>
+            <p class="story-text">Everyone says electric cars save you money. No more gas stations, so it has to be cheaper, right?</p>
+            <p class="story-text">One of us drives a gas car around Tempe, Arizona, and only puts about 3,000 miles a year on it. Every time he sees an EV ad he wonders if switching would actually save him anything.</p>
+            <p class="story-text">So we looked at public data from AAA and the U.S. Energy Information Administration (EIA) to find out. Scroll down to see what we found.</p>
+        </header>
 
-        <label for="bar-category">Vehicle type:</label>
-        <select id="bar-category"></select>
+        <section id="map-section" class="chart-section">
+            <h2>How much can an EV save on energy where you live?</h2>
+            <p class="story-text">Let's start with fuel, since that's what everyone talks about. If you drive 15,000 miles a year, charging at home is cheaper than buying gas in every state. How much cheaper depends a lot on where you live: about $340 a year in Massachusetts and almost $1,500 in Washington. Here in Arizona it's around $1,230.</p>
+            <p class="story-text">This map only counts energy. The price of the car comes later.</p>
 
-        <div id="bar-chart"></div>
-        <p id="bar-annotation"></p>
-        <div id="bar-tooltip" class="tooltip"></div>
+            <div id="location-map"></div>
 
-        <p class="source">
-            Source: <a href="https://newsroom.aaa.com/wp-content/uploads/2025/09/AAA-Brochure-Your-Driving-Cost-9.2025.pdf" target="_blank">AAA, Your Driving Costs 2025</a>.
-            Costs are averages over 5 years and 75,000 miles, using a gas price of $3.151/gallon and an electricity rate of 16.7¢/kWh.
-        </p>
-    </section>
+            <p class="source">
+                Source: <a href="https://www.eia.gov/electricity/annual/table.php?t=epa_02_10.html" target="_blank">EIA Electric Power Annual, Table 2.10</a> (residential electricity, 2024) and <a href="https://www.eia.gov/state/seds/sep_prices/total/csv/pr_all.csv" target="_blank">EIA SEDS pr_all.csv</a> (all-grade gasoline, 2024).
+                Assumes 15,000 miles per year, 30 MPG and 30 kWh per 100 miles. Gasoline prices are converted from $/million Btu to $/gallon (× 5.050 ÷ 42). The EV figure includes charging losses.
+            </p>
+        </section>
 
-    <section id="map-section" class="chart-section">
-        <h2>How much can an EV save on energy where you live?</h2>
-        <p class="subtitle">Estimated yearly savings from charging at home instead of buying gas, at 15,000 miles per year, 30 MPG, and 30 kWh per 100 miles</p>
+        <section id="line-section" class="chart-section">
+            <h2>How do fuel savings add up over time?</h2>
+            <p class="story-text">And you get those savings every year you own the car. At 15,000 miles a year and national average prices, an EV saves about $4,500 on energy over five years.</p>
 
-        <div id="location-map"></div>
-        <p id="map-annotation">This map compares energy costs only. It does not count purchase price or depreciation.</p>
+            <div id="line-chart" class="chart-slot"></div>
+        </section>
 
-        <p class="source">
-            Source: <a href="https://www.eia.gov/electricity/annual/table.php?t=epa_02_10.html" target="_blank">EIA Electric Power Annual, Table 2.10</a> (residential electricity, 2024) and <a href="https://www.eia.gov/state/seds/sep_prices/total/csv/pr_all.csv" target="_blank">EIA SEDS pr_all.csv</a> (all-grade gasoline, 2024).
-            Gasoline prices are converted from $/million Btu to $/gallon (× 5.050 ÷ 42). The EV figure includes charging losses.
-        </p>
-    </section>
+        <section id="bar-section" class="chart-section">
+            <h2>What does a new car cost per year?</h2>
+            <p class="story-text">So the EV wins on fuel. But fuel is just one thing you pay for. AAA adds up the full yearly cost of owning a new car, including depreciation, insurance, maintenance, registration and loan interest.</p>
+            <p class="story-text">AAA uses national prices and each car's real efficiency, so its fuel numbers are a little different from the map.</p>
+
+            <label for="bar-category">Vehicle type:</label>
+            <select id="bar-category"></select>
+
+            <div id="bar-chart"></div>
+            <p id="bar-annotation" class="annotation"></p>
+            <div id="bar-tooltip" class="tooltip"></div>
+
+            <p class="source">
+                Source: <a href="https://newsroom.aaa.com/wp-content/uploads/2025/09/AAA-Brochure-Your-Driving-Cost-9.2025.pdf" target="_blank">AAA, Your Driving Costs 2025</a>.
+                Costs are averages over 5 years and 75,000 miles, using a gas price of $3.151/gallon and an electricity rate of 16.7¢/kWh.
+            </p>
+        </section>
+
+        <section id="scatter-section" class="chart-section">
+            <h2>Lower running costs, higher depreciation?</h2>
+            <p class="story-text">And it's not just sedans. In all four vehicle types AAA compared, the EV is cheaper to run every year but loses more value than the gas version.</p>
+
+            <div id="scatter-chart" class="chart-slot"></div>
+        </section>
+
+        <section id="heatmap-section" class="chart-section">
+            <h2>When does an EV pay off?</h2>
+            <p class="story-text">So what would it take for an EV to win? Two things matter most: how many miles you drive and how much more value the EV loses than a gas car. Pick a vehicle type and a state to see where you land.</p>
+
+            <div id="heatmap-chart" class="chart-slot"></div>
+        </section>
+
+        <section id="closing-section" class="chart-section">
+            <h2>So, gas or EV?</h2>
+            <p class="story-text">Based on AAA's numbers, a new EV costs more per year than a gas car in all four vehicle types, and the hybrid comes out cheapest for sedans and pickups. The money you save on fuel goes to depreciation instead.</p>
+            <p class="story-text">That could change if EVs start holding their value better, or if you drive a lot in a state with cheap electricity.</p>
+            <p class="story-text">As for the one of us driving 3,000 miles a year in Tempe, he's keeping his gas car for now.</p>
+        </section>
+    </main>
 
     <script src="js/bar-chart.js"></script>
     <script type="module" src="js/location-map-init.js"></script>
+    <script src="js/reveal.js"></script>
 </body>
 </html>
