@@ -1,24 +1,41 @@
 body {
     font-family: Arial, sans-serif;
-    margin: 30px;
+    margin: 0;
     color: #333;
+    background: white;
+}
+
+.page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
 }
 
 h1 {
+    font-size: 36px;
     margin-bottom: 4px;
 }
 
 .team {
     margin-top: 0;
+    margin-bottom: 30px;
     color: #666;
 }
 
 .chart-section {
-    margin-top: 60px;
+    margin-top: 100px;
 }
 
 h2 {
-    margin-bottom: 4px;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.story-text {
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 760px;
+    margin: 0 0 12px;
 }
 
 .subtitle {
@@ -30,6 +47,23 @@ select {
     font-size: 14px;
     padding: 4px;
     margin-left: 6px;
+}
+
+label {
+    font-size: 16px;
+}
+
+.annotation {
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 760px;
+}
+
+.chart-slot:empty {
+    height: 300px;
+    margin-top: 20px;
+    border: 2px dashed #ccc;
+    border-radius: 6px;
 }
 
 .tooltip {
@@ -50,10 +84,27 @@ select {
 .source {
     font-size: 12px;
     color: #888;
+    margin-top: 20px;
 }
 
 .source a {
     color: #4e79a7;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s, transform 0.8s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+#bar-chart svg {
+    display: block;
+    margin: 0 auto;
 }
 
 .bar-total {
@@ -68,10 +119,4 @@ select {
 
 .bar-legend-box {
     cursor: pointer;
-}
-
-#bar-annotation {
-    max-width: 560px;
-    font-size: 15px;
-    margin-left: 80px;
 }
