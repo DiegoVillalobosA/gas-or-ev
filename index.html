@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Gas or EV? What's cheaper for me?</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/state-map.css">
     <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
@@ -29,6 +30,20 @@
         </p>
     </section>
 
+    <section id="map-section" class="chart-section">
+        <h2>How much can an EV save on energy where you live?</h2>
+        <p class="subtitle">Estimated yearly savings from charging at home instead of buying gas, at 15,000 miles per year, 30 MPG, and 30 kWh per 100 miles</p>
+
+        <div id="location-map"></div>
+        <p id="map-annotation">This map compares energy costs only. It does not count purchase price or depreciation.</p>
+
+        <p class="source">
+            Source: <a href="https://www.eia.gov/electricity/annual/table.php?t=epa_02_10.html" target="_blank">EIA Electric Power Annual, Table 2.10</a> (residential electricity, 2024) and <a href="https://www.eia.gov/state/seds/sep_prices/total/csv/pr_all.csv" target="_blank">EIA SEDS pr_all.csv</a> (all-grade gasoline, 2024).
+            Gasoline prices are converted from $/million Btu to $/gallon (× 5.050 ÷ 42). The EV figure includes charging losses.
+        </p>
+    </section>
+
     <script src="js/bar-chart.js"></script>
+    <script type="module" src="js/location-map-init.js"></script>
 </body>
 </html>

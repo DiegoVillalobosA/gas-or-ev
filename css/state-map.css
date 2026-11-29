@@ -1,0 +1,40 @@
+.state-cost-map { --sm-muted: #666; font-size: 16px; line-height: 1.45; }
+.state-cost-map *, .state-cost-map *::before, .state-cost-map *::after { box-sizing: border-box; }
+.state-cost-map p { margin: 0; text-wrap: pretty; }
+.state-cost-map a, .state-cost-map a:visited { color: #0000ee; text-decoration: underline; text-underline-position: from-font; text-decoration-skip-ink: auto; }
+.state-cost-map :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.state-cost-map .sm-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.state-cost-map .sm-subtitle { margin: 7px 0 24px; font-size: 17px; color: var(--sm-muted); }
+.state-cost-map .sm-state-select { max-width: calc(100% - 60px); cursor: pointer; }
+.state-cost-map .sm-map-frame { position: relative; width: min(100%, 900px); margin: 25px auto 0; }
+.state-cost-map .sm-map { display: block; width: 100%; height: auto; overflow: visible; }
+.state-cost-map .sm-state { stroke: #5f7477; stroke-width: .75; vector-effect: non-scaling-stroke; cursor: pointer; }
+.state-cost-map .sm-state:hover { stroke: #244a6b; stroke-width: 1.8; }
+.state-cost-map .sm-state:focus-visible { outline: none; stroke: #252525; stroke-width: 3; }
+.state-cost-map .sm-map-labels { pointer-events: none; font-size: 12px; text-anchor: middle; }
+.state-cost-map .sm-selection-outline { fill: none; stroke: #244a6b; stroke-width: 2.6; stroke-linejoin: round; pointer-events: none; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 1px #fff); }
+.state-cost-map .sm-state-callout { cursor: pointer; }
+.state-cost-map .sm-state-callout rect { stroke: #5f7477; stroke-width: .75; }
+.state-cost-map .sm-state-callout text { font-size: 12px; pointer-events: none; }
+.state-cost-map .sm-state-callout[aria-pressed="true"] rect, .state-cost-map .sm-state-callout:hover rect { stroke: #244a6b; stroke-width: 2; }
+.state-cost-map .sm-state-callout:focus-visible { outline: none; }
+.state-cost-map .sm-state-callout:focus-visible rect { stroke: #252525; stroke-width: 3; }
+.state-cost-map .sm-tooltip { position: absolute; z-index: 2; width: max-content; max-width: min(300px, calc(100% - 16px)); background: #fff; border: 1px solid #ccc; padding: 8px; border-radius: 4px; pointer-events: none; font-size: 13px; line-height: 1.5; }
+.state-cost-map .sm-tooltip[hidden] { display: none; }
+.state-cost-map .sm-tooltip strong, .state-cost-map .sm-tooltip span { display: block; }
+.state-cost-map .sm-tooltip strong { font-weight: 700; }
+.state-cost-map .sm-legend { width: 360px; max-width: 100%; margin: 4px auto 20px; text-align: center; font-size: 12px; }
+.state-cost-map .sm-legend-key { display: block; width: 100%; height: auto; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.state-cost-map .sm-legend-axis { font-size: 11px; }
+.state-cost-map .sm-legend-axis line { stroke: #999; }
+.state-cost-map .sm-takeaway { margin-top: 9px; font-size: 16px; min-height: 2.9em; font-variant-numeric: tabular-nums; }
+.state-cost-map .sm-source { margin-top: 14px; font-size: 12px; color: var(--sm-muted); }
+.state-cost-map .sm-source [data-value] { font-variant-numeric: tabular-nums; }
+.state-cost-map .sm-loading, .state-cost-map .sm-error { padding: 30px 0; }
+@media (max-width: 600px) {
+  .state-cost-map .sm-subtitle { font-size: 14px; margin-bottom: 20px; }
+  .state-cost-map .sm-map-frame { margin-top: 22px; }
+  .state-cost-map .sm-legend { margin-top: 12px; margin-bottom: 22px; }
+  .state-cost-map .sm-takeaway { font-size: 15px; min-height: 4.35em; }
+  .state-cost-map .sm-source { font-size: 11px; line-height: 1.6; margin-top: 8px; }
+}
