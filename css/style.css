@@ -137,6 +137,20 @@ h3 {
     margin: 0 auto;
 }
 
+.heatmap-slider {
+    margin-top: 12px;
+}
+
+#heatmap-miles {
+    width: 300px;
+    vertical-align: middle;
+    margin: 0 8px;
+}
+
+#heatmap-miles-value {
+    font-weight: bold;
+}
+
 .heatmap-legend {
     font-size: 14px;
     margin: 14px 0 6px;
