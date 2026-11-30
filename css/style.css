@@ -34,11 +34,6 @@ h2 {
     margin: 0 0 12px;
 }
 
-.subtitle {
-    margin-top: 0;
-    color: #666;
-}
-
 select {
     font-size: 14px;
     padding: 4px;
@@ -84,11 +79,6 @@ label {
 
 .source a {
     color: #4e79a7;
-}
-
-#line-chart .subtitle,
-#line-chart .source {
-    display: none;
 }
 
 #line-takeaway {
@@ -145,9 +135,28 @@ h3 {
     transform: none;
 }
 
-#bar-chart svg {
+#bar-chart svg,
+#heatmap-chart svg {
     display: block;
     margin: 0 auto;
+}
+
+.heatmap-legend {
+    font-size: 14px;
+    margin: 14px 0 6px;
+}
+
+.swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #ccc;
+    margin: 0 4px 0 14px;
+    vertical-align: middle;
+}
+
+.heatmap-legend .swatch:first-child {
+    margin-left: 0;
 }
 
 .bar-total {
