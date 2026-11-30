@@ -59,8 +59,21 @@
         <section id="heatmap-section" class="chart-section">
             <h2>When does an EV pay off?</h2>
             <p class="story-text">What would it take for the EV to come out ahead? It mostly depends on how many miles you drive and how much more value the EV loses compared to a gas car.</p>
+            <p class="story-text">Each square is one mix of those two. Blue means the EV is cheaper per year and red means the gas car is. The dashed line is where both cost the same, and the circle is where AAA's numbers land. The medium SUV gets the closest, at about 16,000 miles a year. The sedan would need more than 50,000.</p>
+
+            <label for="heatmap-category">Vehicle type:</label>
+            <select id="heatmap-category"></select>
+
+            <div class="heatmap-legend">
+                <span class="swatch" style="background: #1f77b4;"></span>EV is cheaper
+                <span class="swatch" style="background: #f7f7f7;"></span>About even
+                <span class="swatch" style="background: #d62728;"></span>Gas car is cheaper
+            </div>
 
             <div id="heatmap-chart" class="chart-slot"></div>
+            <div id="heatmap-tooltip" class="tooltip"></div>
+
+            <p class="source">Data: AAA Your Driving Costs 2025. Fuel and maintenance go up with miles, the other costs stay the same.</p>
         </section>
 
         <section id="closing-section" class="chart-section">
@@ -85,12 +98,13 @@
     </main>
 
     <footer class="credits">
-        <p>Map by Bren Huber, fuel chart by Sai Aishwarya Reddy Devarapalli, cost breakdown by Diego Villalobos, scatterplot by Vansh Jain, poster by Ashur Baroutta.</p>
+        <p>Map by Bren Huber, fuel chart by Sai Aishwarya Reddy Devarapalli, cost breakdown and heatmap by Diego Villalobos, scatterplot by Vansh Jain, poster by Ashur Baroutta.</p>
         <p>CSE 478, Fall 2026. Our code is <a href="https://github.com/DiegoVillalobosA/gas-or-ev" target="_blank">on GitHub</a></p>
     </footer>
 
     <script src="js/bar-chart.js"></script>
     <script src="js/line-chart.js"></script>
+    <script src="js/heatmap.js"></script>
     <script type="module" src="js/location-map-init.js"></script>
     <script src="js/reveal.js"></script>
 </body>
