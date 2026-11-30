@@ -66,6 +66,14 @@ function drawHeatmap() {
         .attr("text-anchor", "end")
         .text("Break-even");
 
+    const milesBox = svg.append("rect")
+        .attr("y", 0)
+        .attr("width", cellWidth)
+        .attr("height", height)
+        .attr("fill", "none")
+        .attr("stroke", "black")
+        .attr("stroke-width", 3);
+
     const aaaDot = svg.append("circle")
         .attr("r", 7)
         .attr("fill", "none")
@@ -99,13 +107,39 @@ function drawHeatmap() {
             d.finance = +d.finance;
         });
 
+        let savedPerMile = 0;
+        let extraFixedCost = 0;
+        let extraDepreciation = 0;
+
+        function showMiles() {
+            const miles = +d3.select("#heatmap-miles").property("value");
+            const category = d3.select("#heatmap-category").property("value");
+            const column = Math.max(2500, Math.round(miles / 2500) * 2500);
+
+            d3.select("#heatmap-miles-value").text(milesFormat(miles));
+
+            milesBox.transition()
+                .duration(300)
+                .attr("x", x(column - 1250));
+
+            const savings = savedPerMile * miles - extraFixedCost - extraDepreciation;
+            let result = "the EV saves " + money(savings) + " a year compared to the gas version.";
+            if (savings < 0) {
+                result = "the EV costs " + money(-savings) + " more a year than the gas version.";
+            }
+
+            d3.select("#heatmap-answer").text(
+                "With AAA's numbers, at " + milesFormat(miles) + " miles a year, for a " + category.toLowerCase().replace("suv", "SUV") + ", " + result
+            );
+        }
+
         function update(category) {
             const gas = data.find(d => d.category === category && d.powertrain === "Gas");
             const ev = data.find(d => d.category === category && d.powertrain === "Electric");
 
-            const savedPerMile = (gas.fuel + gas.maintenance - ev.fuel - ev.maintenance) / 15000;
-            const extraFixedCost = (ev.insurance + ev.registration_taxes + ev.finance) - (gas.insurance + gas.registration_taxes + gas.finance);
-            const extraDepreciation = ev.depreciation - gas.depreciation;
+            savedPerMile = (gas.fuel + gas.maintenance - ev.fuel - ev.maintenance) / 15000;
+            extraFixedCost = (ev.insurance + ev.registration_taxes + ev.finance) - (gas.insurance + gas.registration_taxes + gas.finance);
+            extraDepreciation = ev.depreciation - gas.depreciation;
 
             const cellData = [];
             milesList.forEach(miles => {
@@ -173,6 +207,8 @@ function drawHeatmap() {
             aaaLabel
                 .attr("x", x(15000) - 12)
                 .attr("y", y(extraDepreciation) + 4);
+
+            showMiles();
         }
 
         update(categories[0]);
@@ -180,6 +216,8 @@ function drawHeatmap() {
         d3.select("#heatmap-category").on("change", function () {
             update(this.value);
         });
+
+        d3.select("#heatmap-miles").on("input", showMiles);
     });
 }
 
