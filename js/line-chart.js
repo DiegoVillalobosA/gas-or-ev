@@ -2,11 +2,7 @@ function drawEnergyLineChart() {
     const container = document.getElementById("line-chart");
     if (!container) return;
     container.innerHTML = `
-        <p class="subtitle">
-            Estimated cumulative energy costs using 2024 U.S. average prices
-          </p>
-
-          <label for="line-mileage">Annual driving distance:</label>
+        <label for="line-mileage">Annual driving distance:</label>
           <select id="line-mileage">
             <option value="6000">6,000 miles</option>
             <option value="12000">12,000 miles</option>
@@ -14,23 +10,11 @@ function drawEnergyLineChart() {
             <option value="20000">20,000 miles</option>
           </select>
 
-          <svg id="line-svg" style="display:block;width:100%;height:auto;margin-top:20px" viewBox="0 0 900 480"
-               role="img"
-               aria-label="Gasoline and electric vehicle energy costs over five years">
-          </svg>
+          <svg id="line-svg" style="display:block;width:100%;height:auto;margin-top:20px" viewBox="0 0 900 480"></svg>
 
           <p id="line-takeaway"></p>
 
-          <p class="source">
-            Source: EIA’s 2024 U.S. average
-            <a href="https://www.eia.gov/dnav/pet/pet_pri_gnd_a_epmr_pte_dpgal_a.htm">gasoline prices</a>
-            ($3.304/gallon) and
-            <a href="https://www.eia.gov/electricity/Annual/table.php?t=epa_02_04.html">residential electricity prices</a>
-            (16.48¢/kWh). The estimates assume 30 MPG for a gas car and
-            30 kWh per 100 miles for an EV, including charging losses.
-            Prices, efficiency, and annual mileage are held constant over five years.
-            Only fuel and home-charging costs are included.
-          </p>
+          <p class="source">Data: EIA 2024 U.S. averages, $3.304 per gallon and 16.48 cents per kWh.</p>
     `;
 
     const svg = d3.select("#line-svg");
@@ -106,11 +90,11 @@ function drawEnergyLineChart() {
         .attr("x", -(margin.top + height - margin.bottom) / 2)
         .attr("y", 20)
         .attr("text-anchor", "middle")
-        .text("Cumulative energy cost (USD)");
+        .text("Total energy cost");
 
       const vehicles = [
-        { key: "gas", name: "Gasoline", color: "#d62728" },
-        { key: "electric", name: "Electric", color: "#1f77b4"  }
+        { key: "gas", name: "Gas", color: "#d62728" },
+        { key: "electric", name: "EV", color: "#1f77b4" }
       ];
 
       vehicles.forEach((vehicle, index) => {
@@ -137,9 +121,9 @@ function drawEnergyLineChart() {
         points.append("title")
           .text(d =>
             `Year ${d.year}\n` +
-            `Gasoline: ${money(d.gas)}\n` +
-            `Electric: ${money(d.electric)}\n` +
-            `EV energy savings: ${money(d.gas - d.electric)}`
+            `Gas: ${money(d.gas)}\n` +
+            `EV: ${money(d.electric)}\n` +
+            `EV saves: ${money(d.gas - d.electric)}`
           );
 
         const legendX = margin.left + index * 150;
@@ -162,9 +146,7 @@ function drawEnergyLineChart() {
       const savings = (yearlyGas - yearlyElectric) * 5;
 
       document.getElementById("line-takeaway").textContent =
-        `At ${miles.toLocaleString()} miles per year, home charging saves ` +
-        `about ${money(savings)} in energy costs over five years ` +
-        `compared with gasoline under these assumptions.`;
+        `At ${miles.toLocaleString()} miles a year, the EV saves ${money(savings)} on energy over five years.`;
     }
 
     document.getElementById("line-mileage")
