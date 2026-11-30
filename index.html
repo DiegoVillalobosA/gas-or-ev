@@ -62,8 +62,8 @@
 
         <section id="heatmap-section" class="chart-section">
             <h2>When does an EV pay off?</h2>
-            <p class="story-text">What would it take for the EV to come out ahead? It mostly depends on how many miles you drive and how much more value the EV loses compared to a gas car.</p>
-            <p class="story-text">Each square is one mix of those two. Blue means the EV is cheaper per year and red means the gas car is. The dashed line is where both cost the same, and the circle is where AAA's numbers land. The medium SUV gets the closest, at about 16,000 miles a year. The sedan would need more than 50,000.</p>
+            <p class="story-text">The fuel savings grow with every mile you drive, but the EV's extra insurance, loan interest and lost value stay the same every year. So the more you drive, the better the EV looks.</p>
+            <p class="story-text">Each row is a vehicle type and each column is how many miles you drive a year. Blue means the EV is cheaper and red means the gas car is. The medium SUV is the only one that pays off before 20,000 miles. The sedan never gets there on this chart.</p>
             <p class="story-text"><strong>Move the slider to the miles you drive and the sentence under the chart gives you your number.</strong></p>
 
             <label for="heatmap-category">Vehicle type:</label>
@@ -71,7 +71,7 @@
 
             <div class="heatmap-slider">
                 <label for="heatmap-miles">Your miles per year:</label>
-                <input type="range" id="heatmap-miles" min="1000" max="30000" step="500" value="3000">
+                <input type="range" id="heatmap-miles" min="1000" max="40000" step="500" value="3000">
                 <span id="heatmap-miles-value">3,000</span>
             </div>
 
