@@ -1,0 +1,229 @@
+.scatter-plot {
+  width: 100%;
+  color: #333;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.scatter-plot *, .scatter-tooltip, .scatter-tooltip * {
+  box-sizing: border-box;
+}
+
+.scatter-plot .scatter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 22px 0 10px;
+}
+
+.scatter-plot .scatter-legend {
+  display: flex;
+  gap: 8px;
+}
+
+.scatter-plot .scatter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 4px 11px;
+  border: 1px solid #c7c7c7;
+  border-radius: 4px;
+  background: white;
+  color: #333;
+  font: inherit;
+  cursor: pointer;
+}
+
+.scatter-plot .scatter-toggle:hover {
+  border-color: #555;
+}
+
+.scatter-plot .scatter-toggle[aria-pressed="false"] {
+  color: #777;
+  background: #f5f5f5;
+  text-decoration: line-through;
+}
+
+.scatter-plot .scatter-toggle[aria-pressed="false"] svg {
+  opacity: 0.25;
+}
+
+.scatter-plot .scatter-picker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+}
+
+.scatter-plot .scatter-picker select {
+  min-height: 36px;
+  margin: 0;
+  padding: 5px 8px;
+  border: 1px solid #c7c7c7;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+}
+
+.scatter-plot .scatter-toggle:focus-visible,
+.scatter-plot select:focus-visible,
+.scatter-plot a:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 3px;
+}
+
+.scatter-plot .scatter-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 16px;
+  color: #666;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.scatter-plot .scatter-frame {
+  margin-top: 15px;
+}
+
+.scatter-plot .scatter-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.scatter-plot .scatter-grid line {
+  stroke: #e6e6e6;
+}
+
+.scatter-plot .scatter-grid .domain {
+  display: none;
+}
+
+.scatter-plot .scatter-axis text {
+  fill: #555;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.scatter-plot .scatter-axis .domain,
+.scatter-plot .scatter-axis line {
+  stroke: #a6a6a6;
+}
+
+.scatter-plot .scatter-axis-title {
+  fill: #333;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.scatter-plot .scatter-point {
+  outline: none;
+}
+
+.scatter-plot .scatter-mark {
+  stroke-width: 2;
+}
+
+.scatter-plot .scatter-active .scatter-mark {
+  stroke: #222;
+  stroke-width: 3;
+}
+
+.scatter-plot .scatter-point-label {
+  fill: #555;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.scatter-plot .scatter-leader {
+  stroke: #999;
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.scatter-plot .scatter-empty {
+  fill: #666;
+  font-size: 15px;
+}
+
+.scatter-plot .scatter-takeaway {
+  margin: 12px 0 0;
+  max-width: 760px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.scatter-plot .scatter-source {
+  margin: 10px 0 0;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.scatter-plot .scatter-source a {
+  color: #4e79a7;
+  text-underline-offset: 2px;
+}
+
+.scatter-tooltip {
+  position: fixed;
+  z-index: 1000;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  padding: 13px 15px;
+  border: 1px solid #999;
+  border-radius: 4px;
+  background: white;
+  color: #333;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.scatter-tooltip[hidden] {
+  display: none;
+}
+
+.scatter-tooltip strong,
+.scatter-tooltip .scatter-tooltip-unit {
+  display: block;
+}
+
+.scatter-tooltip .scatter-tooltip-unit {
+  margin: 2px 0 10px;
+  color: #666;
+  font-size: 12px;
+}
+
+.scatter-tooltip dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 12px;
+  margin: 0;
+}
+
+.scatter-tooltip dt, .scatter-tooltip dd {
+  margin: 0;
+}
+
+.scatter-tooltip dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .scatter-plot .scatter-point-label,
+  .scatter-plot .scatter-leader {
+    display: none;
+  }
+}
