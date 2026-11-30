@@ -8,11 +8,11 @@ function drawBarChart() {
 
     const labels = {
         depreciation: "Depreciation",
-        fuel: "Fuel / Charging",
+        fuel: "Fuel",
         maintenance: "Maintenance",
         insurance: "Insurance",
-        registration_taxes: "License, Registration & Taxes",
-        finance: "Finance Charges"
+        registration_taxes: "Registration and taxes",
+        finance: "Loan interest"
     };
 
     const svg = d3.select("#bar-chart")
@@ -45,7 +45,7 @@ function drawBarChart() {
 
     svg.append("g")
         .attr("transform", "translate(0," + height + ")")
-        .call(d3.axisBottom(x))
+        .call(d3.axisBottom(x).tickFormat(d => d === "Electric" ? "EV" : d))
         .selectAll("text")
         .attr("fill", d => powertrainColor[d])
         .style("font-weight", "bold");
@@ -57,7 +57,7 @@ function drawBarChart() {
         .attr("x", -height / 2)
         .attr("y", -60)
         .attr("text-anchor", "middle")
-        .text("Cost per year (USD)");
+        .text("Cost per year");
 
     const legendKeys = keys.slice().reverse();
 
@@ -140,7 +140,7 @@ function drawBarChart() {
                 .on("mouseover", function (event, d) {
                     d3.select(this).attr("stroke", "#333").attr("stroke-width", 2);
                     tooltip.style("opacity", 1)
-                        .html("<strong>" + d.data.powertrain + "</strong><br>" + labels[d.key] + ": " + money(d.data[d.key]));
+                        .html("<strong>" + (d.data.powertrain === "Electric" ? "EV" : d.data.powertrain) + "</strong><br>" + labels[d.key] + ": " + money(d.data[d.key]));
                 })
                 .on("mousemove", function (event) {
                     tooltip.style("left", (event.pageX + 12) + "px")
@@ -174,11 +174,13 @@ function drawBarChart() {
             const moreOrLess = difference > 0 ? "more" : "less";
             const cheapest = rows.reduce((a, b) => a.total < b.total ? a : b);
 
+            const names = { Gas: "gas version", Hybrid: "hybrid", Electric: "EV" };
+
             d3.select("#bar-annotation").text(
-                "For a " + category + ", the EV saves " + money(fuelSaved) + " a year on fuel, " +
-                "but loses " + money(extraDepreciation) + " more to depreciation than the gas model. " +
-                "Overall, it costs " + money(Math.abs(difference)) + " " + moreOrLess + " per year. " +
-                "The cheapest option here is the " + cheapest.powertrain.toLowerCase() + " model."
+                "For a " + category.toLowerCase().replace("suv", "SUV") + ", the EV saves " + money(fuelSaved) + " a year on fuel " +
+                "but loses " + money(extraDepreciation) + " more in value than the gas version. " +
+                "All together it costs " + money(Math.abs(difference)) + " " + moreOrLess + " per year. " +
+                "The cheapest one here is the " + names[cheapest.powertrain] + "."
             );
         }
     });
