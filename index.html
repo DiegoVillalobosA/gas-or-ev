@@ -5,6 +5,7 @@
     <title>Gas or EV? What's cheaper for me?</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/state-map.css">
+    <link rel="stylesheet" href="css/scatterplot.css">
     <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
@@ -12,7 +13,7 @@
         <header class="intro">
             <div class="credits">
                 <p>CSE 478, Fall 2026. Our code is <a href="https://github.com/DiegoVillalobosA/gas-or-ev" target="_blank">on GitHub</a></p>
-                <p>Map by Bren Huber, fuel chart by Sai Aishwarya Reddy Devarapalli, cost breakdown and heatmap by Diego Villalobos, poster by Ashur Baroutta, with Vansh Jain.</p>
+                <p>Map by Bren Huber, fuel chart by Sai Aishwarya Reddy Devarapalli, cost breakdown and heatmap by Diego Villalobos, scatterplot by Vansh Jain, poster by Ashur Baroutta.</p>
             </div>
             <h1>Gas or EV? What's cheaper for me?</h1>
 
@@ -53,6 +54,13 @@
             <p class="source">Data: AAA Your Driving Costs 2025, averaged over 5 years and 75,000 miles.</p>
         </section>
 
+
+        <section id="scatter-section" class="chart-section">
+            <h2>Cheaper to run, but it loses more value</h2>
+            <p class="story-text">It's the same in all four vehicle types AAA looked at. The EV costs less to run every year but loses more value than the gas version.</p>
+
+            <div id="scatter-chart"></div>
+        </section>
 
         <section id="heatmap-section" class="chart-section">
             <h2>When does an EV pay off?</h2>
@@ -106,6 +114,7 @@
     <script src="js/line-chart.js"></script>
     <script src="js/heatmap.js"></script>
     <script type="module" src="js/location-map-init.js"></script>
+    <script type="module" src="js/scatter-init.js"></script>
     <script src="js/reveal.js"></script>
 </body>
 </html>
