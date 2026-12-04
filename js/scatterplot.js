@@ -156,7 +156,6 @@ export async function createScatterplot(container, { dataUrl = 'data/aaa_costs_2
     if (!width) return;
     const height = 458;
     const margin = { top: 36, right: 26, bottom: 60, left: 78 };
-    // Keep the same domains when filters change so point positions stay comparable.
     x = d3.scaleLinear().domain([1800, 4700]).range([margin.left, width - margin.right]);
     y = d3.scaleLinear().domain([3000, 9000]).range([height - margin.bottom, margin.top]);
     visible = data.filter(row => selected.has(row.powertrain) &&
@@ -206,7 +205,6 @@ export async function createScatterplot(container, { dataUrl = 'data/aaa_costs_2
       .attr('x2', 13).attr('y2', row => labelPosition(row).dy - 4);
   }
 
-  // Find the nearest true position so the two close Gas points can both be hovered.
   svg.on('pointermove', event => {
     const [mouseX, mouseY] = d3.pointer(event, svg.node());
     let nearest;

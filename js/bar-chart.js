@@ -103,16 +103,21 @@ function drawBarChart() {
         .attr("value", d => d)
         .text(d => d);
 
-    d3.csv("data/aaa_costs_2025.csv").then(data => {
+    Promise.all([d3.csv("data/aaa_costs_2025.csv"), profileReady]).then(([data]) => {
         data.forEach(d => {
             keys.forEach(k => {
                 d[k] = +d[k];
             });
-            d.total = d3.sum(keys, k => d[k]);
         });
 
-        y.domain([0, d3.max(data, d => d.total)]).nice();
-        yAxis.call(d3.axisLeft(y).tickFormat(d3.format("$,")));
+        function costsFor(category) {
+            const gasRow = data.find(d => d.category === category && d.powertrain === "Gas");
+            return data.filter(d => d.category === category).map(d => {
+                const costs = personalCosts(d, gasRow, profile.miles);
+                costs.powertrain = d.powertrain;
+                return costs;
+            });
+        }
 
         update("Medium Sedan");
 
@@ -120,8 +125,18 @@ function drawBarChart() {
             update(this.value);
         });
 
+        d3.select("#profile-form").on("input.bar", function () {
+            readProfile();
+            d3.select("#bar-category").property("value", profile.vehicle);
+            update(profile.vehicle);
+        });
+
         function update(category) {
-            const rows = data.filter(d => d.category === category);
+            const biggest = d3.max(categories, c => d3.max(costsFor(c), d => d.total));
+            y.domain([0, biggest]).nice();
+            yAxis.transition().duration(700).call(d3.axisLeft(y).tickFormat(d3.format("$,")));
+
+            const rows = costsFor(category);
             const stacked = d3.stack().keys(keys)(rows);
 
             svg.selectAll(".bar-layer")
@@ -176,8 +191,10 @@ function drawBarChart() {
 
             const names = { Gas: "gas version", Hybrid: "hybrid", Electric: "EV" };
 
+            const prices = getPrices();
+
             d3.select("#bar-annotation").text(
-                "For a " + category.toLowerCase().replace("suv", "SUV") + ", the EV saves " + money(fuelSaved) + " a year on fuel " +
+                "For a " + category.toLowerCase().replace("suv", "SUV") + " driven " + d3.format(",")(profile.miles) + " miles a year with " + prices.name + " prices, the EV saves " + money(fuelSaved) + " a year on fuel " +
                 "but loses " + money(extraDepreciation) + " more in value than the gas version. " +
                 "All together it costs " + money(Math.abs(difference)) + " " + moreOrLess + " per year. " +
                 "The cheapest one here is the " + names[cheapest.powertrain] + "."

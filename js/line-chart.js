@@ -14,7 +14,7 @@ function drawEnergyLineChart() {
 
           <p id="line-takeaway"></p>
 
-          <p class="source">Data: EIA 2024 U.S. averages, $3.304 per gallon and 16.48 cents per kWh.</p>
+          <p class="source">Data: EIA 2024 prices. U.S. average is $3.304 per gallon and 16.48 cents per kWh, or your state's prices if you picked one at the top.</p>
     `;
 
     const svg = d3.select("#line-svg");
@@ -24,8 +24,9 @@ function drawEnergyLineChart() {
     const height = 480;
     const margin = { top: 50, right: 35, bottom: 65, left: 90 };
 
-    const gasPrice = 3.304;
-    const electricityPrice = 16.48 / 100;
+    let gasPrice = 3.304;
+    let electricityPrice = 16.48 / 100;
+    let priceName = "U.S. average";
 
     const mpg = 30;
     const kwhPer100Miles = 30;
@@ -146,11 +147,30 @@ function drawEnergyLineChart() {
       const savings = (yearlyGas - yearlyElectric) * 5;
 
       document.getElementById("line-takeaway").textContent =
-        `At ${miles.toLocaleString()} miles a year, the EV saves ${money(savings)} on energy over five years.`;
+        `At ${miles.toLocaleString()} miles a year with ${priceName} prices, the EV saves ${money(savings)} on energy over five years.`;
     }
 
     document.getElementById("line-mileage")
       .addEventListener("change", drawChart);
+
+    d3.select("#profile-form").on("input.line", function () {
+      readProfile();
+      const prices = getPrices();
+      gasPrice = prices.gas;
+      electricityPrice = prices.electricity / 100;
+      priceName = prices.name;
+
+      const select = d3.select("#line-mileage");
+      select.select(".line-yours").remove();
+      if (select.select(`option[value="${profile.miles}"]`).empty()) {
+        select.append("option")
+          .attr("class", "line-yours")
+          .attr("value", profile.miles)
+          .text(`${profile.miles.toLocaleString()} miles (yours)`);
+      }
+      select.property("value", profile.miles);
+      drawChart();
+    });
 
     drawChart();
   
