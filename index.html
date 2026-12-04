@@ -22,6 +22,35 @@
             <p class="story-text">We used AAA's 2025 driving cost numbers and 2024 energy prices from the U.S. Energy Information Administration (EIA). In every chart, red is gas, orange is hybrid and blue is EV.</p>
         </header>
 
+        <section id="profile-section" class="chart-section">
+            <h2>First, tell us how you drive</h2>
+            <p class="story-text">Every chart starts with national averages. Fill this in and the charts below change to match you. If you don't know something, just leave it as it is.</p>
+
+            <form id="profile-form" class="profile-form">
+                <label for="profile-state">Your state</label>
+                <select id="profile-state"></select>
+
+                <label for="profile-vehicle">Vehicle type</label>
+                <select id="profile-vehicle"></select>
+
+                <label for="profile-miles">Miles per year</label>
+                <div>
+                    <input type="range" id="profile-miles" min="1000" max="40000" step="500" value="15000">
+                    <span id="profile-miles-value">15,000</span>
+                </div>
+
+                <label for="profile-loan">Getting a loan?</label>
+                <select id="profile-loan">
+                    <option value="yes">Yes</option>
+                    <option value="no">No, paying cash</option>
+                </select>
+
+                <label for="profile-insurance">Car insurance you pay now, per month</label>
+                <input type="number" id="profile-insurance" min="0" step="10" placeholder="AAA average">
+            </form>
+            <p class="source">Your insurance is used for the gas car, and the hybrid and EV are scaled the way AAA's numbers are. With no loan, the loan interest goes away.</p>
+        </section>
+
         <section id="map-section" class="chart-section">
             <h2>Charging is cheaper than gas in every state</h2>
             <p class="story-text">Fuel is the part people talk about the most, so we started there. At 15,000 miles a year, charging at home costs less than gas in all 50 states and DC. The gap changes a lot by state. It's $344 a year in Massachusetts, $1,498 in Washington and $1,229 here in Arizona.</p>
@@ -51,7 +80,7 @@
             <p id="bar-annotation" class="annotation"></p>
             <div id="bar-tooltip" class="tooltip"></div>
 
-            <p class="source">Data: AAA Your Driving Costs 2025, averaged over 5 years and 75,000 miles.</p>
+            <p class="source">Data: AAA Your Driving Costs 2025, averaged over 5 years and 75,000 miles. Fuel and maintenance change with your miles and state, the rest stays at AAA's numbers unless you changed it above.</p>
         </section>
 
 
@@ -65,8 +94,14 @@
         <section id="heatmap-section" class="chart-section">
             <h2>When does an EV pay off?</h2>
             <p class="story-text">The fuel savings grow with every mile you drive, but the EV's extra insurance, loan interest and lost value stay the same every year. So the more you drive, the better the EV looks.</p>
-            <p class="story-text">Each row is a vehicle type and each column is how many miles you drive a year. Blue means the EV is cheaper and red means the gas car is. The medium SUV is the only one that pays off before 20,000 miles. The sedan never gets there on this chart.</p>
+            <p class="story-text">Each row is a vehicle type and each column is how many miles you drive a year. Blue means the EV is cheaper and red means the gas car is. With average numbers, the medium SUV is the only one that pays off before 20,000 miles. Switch the comparison to the hybrid and the EV has a harder time, except in the medium SUV.</p>
             <p class="story-text"><strong>Move the slider to the miles you drive and the sentence under the chart gives you your number.</strong></p>
+
+            <label for="heatmap-compare">Compare the EV with:</label>
+            <select id="heatmap-compare">
+                <option value="Gas">a gas car</option>
+                <option value="Hybrid">a hybrid</option>
+            </select>
 
             <label for="heatmap-category">Vehicle type:</label>
             <select id="heatmap-category"></select>
@@ -80,7 +115,7 @@
             <div class="heatmap-legend">
                 <span class="swatch" style="background: #1f77b4;"></span>EV is cheaper
                 <span class="swatch" style="background: #f7f7f7;"></span>About even
-                <span class="swatch" style="background: #d62728;"></span>Gas car is cheaper
+                <span class="swatch" id="heatmap-other-swatch" style="background: #d62728;"></span><span id="heatmap-other-label">Gas car is cheaper</span>
             </div>
 
             <div id="heatmap-chart" class="chart-slot"></div>
@@ -95,6 +130,7 @@
             <p class="story-text">With AAA's numbers, a new EV costs more per year than the gas version in all four vehicle types. The hybrid is the cheapest for sedans and pickups. Most of what the EV saves on fuel ends up lost to depreciation.</p>
             <p class="story-text">That could change if EVs start holding their value better, or for someone who drives a lot in a state with cheap electricity.</p>
             <p class="story-text">Diego only drives about 3,000 miles a year, so he's keeping his gas car for now.</p>
+            <p id="closing-you" class="annotation"></p>
         </section>
 
         <section id="sources-section" class="chart-section">
@@ -110,6 +146,7 @@
         </section>
     </main>
 
+    <script src="js/profile.js"></script>
     <script src="js/bar-chart.js"></script>
     <script src="js/line-chart.js"></script>
     <script src="js/heatmap.js"></script>
