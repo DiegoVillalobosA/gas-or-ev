@@ -190,9 +190,13 @@ h3 {
     align-items: center;
     max-width: 700px;
     margin: 20px 0 10px;
-    padding: 20px;
-    background: #f5f5f5;
-    border-radius: 6px;
+}
+
+.profile-note {
+    grid-column: 1 / 3;
+    margin: 8px 0 0;
+    font-style: italic;
+    font-size: 14px;
 }
 
 .profile-form select,
